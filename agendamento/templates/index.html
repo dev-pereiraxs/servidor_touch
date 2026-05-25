@@ -30,20 +30,23 @@
                         <div class="col-md-6 mb-3">
                             <label for="primeiro_nome" class="form-label">Primeiro Nome</label>
                             <input type="text" id="primeiro_nome" name="primeiro_nome" class="form-control"
-                                placeholder="Digite seu primeiro nome" required>
+                                placeholder="Digite seu primeiro nome" required
+                                inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                         </div>
 
                         <div class="col-md-6 mb-3">
                             <label for="sobrenome" class="form-label">Sobrenome</label>
                             <input type="text" id="sobrenome" name="sobrenome" class="form-control"
-                                placeholder="Digite seu sobrenome" required>
+                                placeholder="Digite seu sobrenome" required
+                                inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                         </div>
 
                         <div class="col-12 mb-3">
                             <label for="data_nascimento_texto" class="form-label">Data de nascimento</label>
 
                             <input type="text" id="data_nascimento_texto" class="form-control"
-                                placeholder="DD/MM/AAAA" maxlength="10" required>
+                                placeholder="DD/MM/AAAA" maxlength="10" required
+                                inputmode="none" autocomplete="off" spellcheck="false">
 
                             <input type="hidden" id="data_nascimento" name="data_nascimento">
                         </div>
@@ -200,11 +203,15 @@
 
             let textarea = null;
             let chars = [];
+            let shiftOn = false;
 
             function abrirTeclado(campo) {
                 textarea = campo;
                 chars = textarea.value.split("");
                 teclado.style.display = "block";
+                document.body.classList.add('teclado-aberto');
+                document.body.style.paddingBottom = teclado.offsetHeight + 'px';
+                setTimeout(() => textarea.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
             }
 
             function formatarData() {
@@ -235,7 +242,15 @@
                 btn.addEventListener("click", () => {
                     if (!textarea) return;
 
-                    textarea.value += btn.innerText;
+                    const char = shiftOn
+                        ? btn.textContent.trim().toUpperCase()
+                        : btn.textContent.trim().toLowerCase();
+                    textarea.value += char;
+
+                    if (shiftOn) {
+                        shiftOn = false;
+                        buttons.forEach(b => b.classList.remove("upper"));
+                    }
 
                     if (textarea === dataTexto) {
                         formatarData();
@@ -275,6 +290,7 @@
             });
 
             shift_btn.addEventListener("click", () => {
+                shiftOn = !shiftOn;
                 buttons.forEach(btn => {
                     btn.classList.toggle("upper");
                 });
@@ -282,6 +298,9 @@
 
             fechar_btn.addEventListener("click", () => {
                 teclado.style.display = "none";
+                document.body.classList.remove('teclado-aberto');
+                document.body.style.paddingBottom = '';
+                if (textarea) textarea.blur();
             });
 
             formulario.addEventListener("submit", function (e) {
