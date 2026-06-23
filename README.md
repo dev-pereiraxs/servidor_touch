@@ -1,16 +1,23 @@
-# Touch Screen Interface
+# Backend Server
 
-Uma interface touch moderna desenvolvida com **HTML, CSS, JavaScript, Python e Django**, focada em usabilidade, desempenho e integração com um servidor dedicado.
+Backend da aplicação desenvolvido com **Python, Django, HTML, CSS e JavaScript**, responsável por toda a lógica de negócio, gerenciamento de dados e comunicação com a interface touch.
 
-Este projeto faz parte de uma solução maior e atua como a camada de interação com o usuário, comunicando-se com um projeto de servidor hospedado em um repositório separado.
+Este servidor centraliza o processamento das requisições, disponibiliza os recursos necessários para o funcionamento da aplicação e garante a integração entre os diferentes módulos do sistema.
 
 ### 🚀 Stack
 
+* Python
+* Django
 * HTML5
 * CSS3
 * JavaScript
-* Python
-* Django
 
-> **Nota:** Este repositório contém apenas a interface touch. O backend/servidor encontra-se em outro repositório do GitHub.
-# servidor_touch
+### ✨ Recursos
+
+* API e comunicação cliente-servidor
+* Processamento das regras de negócio
+* Gerenciamento de dados
+* Arquitetura modular e escalável
+* Integração com a interface touch
+
+> **Nota:** Este repositório contém apenas o backend da solução. A interface touch está disponível em um repositório separado e comunica-se com este servidor.
